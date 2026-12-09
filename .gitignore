@@ -2,3 +2,6 @@ __pycache__/
 review/
 node_modules/
 .DS_Store
+
+**/.local/
+**/__pycache__/

@@ -1,0 +1,7 @@
+{
+  "id":"paper-harbor-virtual-12","revision":2,"endedAt":"2026-12-12T16:30:00Z",
+  "title":"Delivery copy screen-share review","decision":"Test the shorter delivery label in the prototype.",
+  "topic":"Which wording should we take into the pilot?","nextReview":"Pilot planning on 15 Dec",
+  "sources":["Fictional screen share, 04:12 — revised label","Fictional meeting audio, 06:48 — pilot decision"],
+  "priorities":[{"task":"Send two delivery wording options","owner":"Alex, project designer","due":"14 Dec","state":"Open"}]
+}

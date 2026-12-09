@@ -1,12 +1,34 @@
 # Client Workbench
 
-A free, reusable static workbench for client projects. Browse the fictional example, then adapt it for your own work. No installation, build system, backend, analytics or external asset service is needed to run the page.
+A free, reusable workbench for client projects. Browse the fictional example, then adapt it for your own work. No installation, build system, backend, analytics or external asset service is needed to run the page.
 
 The page puts current status first, followed by client context, deliverables with usage and evidence, a before/during/result viewer, a relationship card carousel, expandable calls, next steps, parked items, standing facts and outcome questions. Earlier history stays collapsed. It includes dark mode, a phone layout, keyboard navigation and in-page links that stay inside a hosted iframe.
 
 All example people, organizations, notes, dates, figures, artwork and outcomes are invented. This project was built from scratch; it contains no real client records or imported client code or history.
 
-## See it in action
+## Start with the meeting runtime
+
+The local application includes the reviewed Paper Harbor screens, a Python service and SQLite storage. It brings the client photo, latest conversation, next topic and expectations to the top, with an expandable work timeline below.
+
+Requires Python 3.10 or newer. Clone this repo, then run:
+
+```sh
+cd client-workbench/meeting-runtime
+python3 workbench.py serve
+```
+
+Open http://127.0.0.1:8765/. In another terminal in the same directory, simulate a digital meeting ending and then its summary arriving:
+
+```sh
+python3 workbench.py ingest examples/ended.json
+python3 workbench.py ingest examples/summary.json
+```
+
+The open page refreshes after each stored update. Repeated notifications and delayed older revisions are handled safely. [The runtime guide](meeting-runtime/README.md) explains the input contract, MCP/API handoff, data storage and deployment boundary. Audio and screen-share references are fictional. A real meeting provider and its media processing are integration work for your project.
+
+The original static demo and its walkthrough remain below. The local runtime contains the newer client-first interface.
+
+## See the original static demo in action
 
 [Watch the captioned walkthrough](docs/media/client-workbench-walkthrough.mp4) · [Browse the visual tour and chart](docs/SHOWCASE.md) · [Read the text walkthrough](docs/WALKTHROUGH.md)
 
