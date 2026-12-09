@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Markup Apache-2.0. Original words CC BY 4.0. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Client Workbench · Try the meeting flow</title>
+  <style>
+    body { margin: 0; font: 1rem system-ui, sans-serif; background: #f5f3ef; color: #222; }
+    header { padding: 1rem; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    button { font: inherit; padding: .65rem 1rem; cursor: pointer; border: 1px solid #9b9b9b; border-radius: .3rem; background: white; color: #222; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #185abd; outline-offset: 3px; }
+    p { margin: 0; padding: 0 1rem 1rem; line-height: 1.5; }
+    iframe { display: block; width: 100%; height: 80vh; border: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Fictional meeting demo</strong>
+    <form method="post" action="/demo/ended"><input type="hidden" name="token" value="{{token}}"><button>1. Meeting ended</button></form>
+    <form method="post" action="/demo/summary"><input type="hidden" name="token" value="{{token}}"><button>2. Summary received</button></form>
+    <form method="post" action="/demo/reset"><input type="hidden" name="token" value="{{token}}"><button>Reset demo</button></form>
+    <a href="/">Open the workbench</a>
+  </header>
+  <p>Send the meeting end notification, then add its summary. Watch the latest conversation, topic and expectations below. Reset restores the starting example. Changes are saved in the demo database.</p>
+  <iframe src="/" title="Live fictional client workbench"></iframe>
+</body>
+</html>

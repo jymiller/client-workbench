@@ -8,6 +8,16 @@ Unzip the package, open a terminal in the folder containing this README, and run
 
     python3 workbench.py serve
 
+To try the complete flow with browser buttons, start the server in demo mode instead:
+
+```sh
+python3 workbench.py serve --demo
+```
+
+Open http://127.0.0.1:8765/demo. Click **Meeting ended**, then **Summary received**. The conversation first shows its summary pending, then shows the decision, next topic and commitment. **Reset demo** restores the starting example. The demo uses its own .local/demo.sqlite3 database. The ordinary runtime stores client meetings in .local/meetings.sqlite3. Stop the current server with Ctrl-C before switching modes.
+
+For an adapter or the command-line example, use ordinary serve mode.
+
 Open http://127.0.0.1:8765/ and leave the page open. In a second terminal in the same folder, send the end-of-meeting notification:
 
     python3 workbench.py ingest examples/ended.json
