@@ -1,0 +1,10 @@
+{
+  "fictional": true,
+  "deliverable_visibility": {
+    "Shared": 1,
+    "Available": 1,
+    "Prepared internally": 1
+  },
+  "production_release_confirmed": false,
+  "measured_customer_improvement": null
+}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please credit Client Workbench by John Y Miller and follow the applicable license terms."
+title: "Client Workbench"
+type: software
+authors:
+  - family-names: "Miller"
+    given-names: "John Y"
+repository-code: "https://github.com/jymiller/client-workbench"
+url: "https://github.com/jymiller/client-workbench"
+version: "1.0.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+abstract: "A reusable static project workbench with fictional examples, client context, deliverable visibility, usage, outcomes and evidence. License scope is described in LICENSING.md."
