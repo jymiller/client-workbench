@@ -1,0 +1,82 @@
+# Client Workbench
+
+A free, reusable static workbench for client projects. Browse the fictional example, then adapt it for your own work. No installation, build system, backend, analytics or external asset service is needed to run the page.
+
+The page puts current status first, followed by client context, deliverables with usage and evidence, a before/during/result viewer, a relationship card carousel, expandable calls, next steps, parked items, standing facts and outcome questions. Earlier history stays collapsed. It includes dark mode, a phone layout, keyboard navigation and in-page links that stay inside a hosted iframe.
+
+All example people, organizations, notes, dates, figures, artwork and outcomes are invented. This project was built from scratch; it contains no real client records or imported client code or history.
+
+## See it in action
+
+[Watch the captioned walkthrough](docs/media/client-workbench-walkthrough.mp4) · [Browse the visual tour and chart](docs/SHOWCASE.md) · [Read the text walkthrough](docs/WALKTHROUGH.md)
+
+![Client Workbench fictional demo](docs/visuals/overview.png)
+
+## Quick start
+
+Download the repository ZIP or clone it, then open `index.html`. For local HTTP serving:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Visit http://127.0.0.1:8000 and stop the server with Ctrl-C.
+
+## Use it for another project
+
+On GitHub, choose **Use this template** to start a new repository. Choose private visibility when working with confidential project data. You can also make a local standalone copy without Git:
+
+```sh
+python3 scripts/new-project.py ../my-workbench --name "My project"
+```
+
+The script creates a new folder, preserves the license notices, updates the branding and never overwrites an existing directory. It starts with the fictional demo content, clearly labelled. It copies no Git history and does not publish anything. From a downloaded standalone project without the script, copy the site files into another new folder instead.
+
+Edit **client-data.js** to replace the example:
+
+| Data | What to change |
+| --- | --- |
+| studio, pageTitle, footer | Branding and project name |
+| exampleLabel, exampleNote | Audience/context label; retain the fictional label while demo content remains |
+| client | Client profile, purpose, people/roles, shared goals, agreements and success criteria |
+| title, summary, status, updated, metrics, release | Current work, dated status and release uncertainty |
+| deliverables | Visibility, actual usage, observed outcome and supporting evidence |
+| stages | Before/during/result assets, descriptions and alternative text |
+| relationship | Fictional visual cards, next review, earlier asks, parked items and standing facts |
+| calls, next, questions, history | Decisions, owners, dates, outcome questions and older context |
+
+Keep the object structure and use empty lists for sections without entries. Keep at least one viewer stage and one relationship card. Replace the local SVG assets with files you have permission to share and update their alternative text and captions. Presentation is in `styles.css`; behavior is in `app.js`. Text from the data file is inserted as text, not HTML. Keep asset paths local to your workbench.
+
+“Shared” means sent or presented; “available” means accessible without confirmed receipt; “prepared internally” means not shared. None proves use. Record usage and evidence separately, distinguish targets from observations, and do not treat a reviewed prototype as a confirmed release. See METHOD.md.
+
+## Hosting and privacy
+
+Any static host can serve the site files, with relative paths intact. In an iframe, allow scripts; navigation targets the current frame. Optional theme storage failures are handled. The page needs JavaScript and shows a notice if scripts are disabled. Theme preferences are scoped by page path when multiple projects share an origin.
+
+This template has no authentication. Every included file is readable by a visitor, including the data file and collapsed history. Collapsing is organization, not access control. Keep confidential adaptations in appropriately protected hosting and repositories. There is no automatic publishing workflow.
+
+## Keyboard and theme
+
+Use Tab for links and controls. In the viewer, left/right arrows move between stages; Home and End jump to the first and last stage. Enter/Space activate buttons. Native details/summary opens history. The theme follows your system until you choose a preference.
+
+## How to credit this
+
+**Client Workbench by John Y Miller — https://github.com/jymiller/client-workbench. Code: Apache-2.0. Written content and artwork: CC BY 4.0.**
+
+Keep applicable code notices and include the Apache license and NOTICE in redistributions. For shared written content and artwork, provide attribution, link to the source and CC BY 4.0, and indicate changes. No visible credit badge is required. This is free to use, including commercially, under the applicable licenses; it is not a public-domain dedication. LICENSING.md defines the scope for code, prose and mixed files. CITATION.cff provides citation metadata.
+
+## Verification
+
+`TEST-RESULTS.md` records completed checks and limitations. Optional tests:
+
+```sh
+# Python Playwright with Chromium installed:
+python3 tests/smoke.py
+# Or provide an existing Chromium executable:
+CHROMIUM_EXECUTABLE=/path/to/chromium python3 tests/smoke.py
+# Optional DOM checks with a separately installed jsdom:
+node tests/dom-check.cjs /path/to/node_modules/jsdom
+python3 tests/new-project.py
+```
+
+Tests exercise keyboard viewer controls, theme persistence and restricted storage, client rendering, native history controls, section navigation, sandboxed iframe behavior, narrow screens, safe text insertion and new-project generation. Browser screenshots are written to ignored `review/`; test dependencies are not part of the shipped page.
