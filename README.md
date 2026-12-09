@@ -1,8 +1,8 @@
 # Client Workbench
 
-A free, reusable workbench for client projects. Browse the fictional example, then adapt it for your own work. No installation, build system, backend, analytics or external asset service is needed to run the page.
+A free, reusable workbench for client projects. Browse the fictional example, then adapt it for your own work. The static example runs directly in a browser. The local meeting application uses Python and SQLite, with no third-party Python dependencies.
 
-The page puts current status first, followed by client context, deliverables with usage and evidence, a before/during/result viewer, a relationship card carousel, expandable calls, next steps, parked items, standing facts and outcome questions. Earlier history stays collapsed. It includes dark mode, a phone layout, keyboard navigation and in-page links that stay inside a hosted iframe.
+The meeting application puts the client picture, people, latest conversation, next topic and commitments first. Expand the work timeline, deliverables with usage and evidence, before/during/result viewer, outcomes and history when needed. Earlier history stays collapsed. It includes dark mode, a phone layout, keyboard navigation and in-page links that stay inside a hosted iframe.
 
 All example people, organizations, notes, dates, figures, artwork and outcomes are invented. This project was built from scratch; it contains no real client records or imported client code or history.
 
@@ -13,6 +13,7 @@ The local application includes the reviewed Paper Harbor screens, a Python servi
 Requires Python 3.10 or newer. Clone this repo, then run:
 
 ```sh
+git clone https://github.com/jymiller/client-workbench.git
 cd client-workbench/meeting-runtime
 python3 workbench.py serve
 ```
@@ -52,7 +53,9 @@ On GitHub, choose **Use this template** to start a new repository. Choose privat
 python3 scripts/new-project.py ../my-workbench --name "My project"
 ```
 
-The script creates a new folder, preserves the license notices, updates the branding and never overwrites an existing directory. It starts with the fictional demo content, clearly labelled. It copies no Git history and does not publish anything. From a downloaded standalone project without the script, copy the site files into another new folder instead.
+For the meeting application, use a GitHub template clone or copy the entire meeting-runtime directory into a new customer project. Edit meeting-runtime/web/client-data.js and its local assets, and replace all fictional baseline records before client use. Each runtime directory has its own database.
+
+The static-project script creates a new folder, preserves the license notices, updates the branding and never overwrites an existing directory. It starts with the fictional demo content, clearly labelled. It copies no Git history and does not publish anything. From a downloaded standalone project without the script, copy the site files into another new folder instead.
 
 Edit **client-data.js** to replace the example:
 
@@ -87,7 +90,22 @@ Use Tab for links and controls. In the viewer, left/right arrows move between st
 
 Keep applicable code notices and include the Apache license and NOTICE in redistributions. For shared written content and artwork, provide attribution, link to the source and CC BY 4.0, and indicate changes. No visible credit badge is required. This is free to use, including commercially, under the applicable licenses; it is not a public-domain dedication. LICENSING.md defines the scope for code, prose and mixed files. CITATION.cff provides citation metadata.
 
+## What is ready
+
+The repository includes the working fictional interface, persistent local meeting storage, repeat-safe ingestion, browser refresh after updates, a JSON read API, sample input files and local integration instructions. The example end notification appears while its decision summary is pending. A later revision adds the summary and priorities to the same meeting.
+
+Provider authentication, signed webhooks, transcription, image/video analysis, media playback and shared production hosting are work for the integrating project. The runtime is a local implementation starter. Current source references are display text. They do not open a recording.
+
 ## Verification
+
+The published meeting starter was checked from a fresh clone. Its isolated test covers screen and asset delivery, notification and summary ingestion, retries, older revisions, conflicting revisions and malformed priorities:
+
+```sh
+python3 meeting-runtime/test_runtime.py
+```
+
+The reviewed client-first interface was separately exercised for phone layout, contact dialogs, collapsible sections, keyboard viewer controls and dark mode. The older walkthrough video and visual tour above show the original static design.
+
 
 `TEST-RESULTS.md` records completed checks and limitations. Optional tests:
 
